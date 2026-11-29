@@ -75,6 +75,7 @@ async function descargar(btn) {
   app.innerHTML = `
     <div class="card">${ses}</div>
     <div class="card"><h2>Tu ${esc(DN.charAt(0).toUpperCase() + DN.slice(1))}</h2><p>Completalo antes de la primera sesión: ${esc(DU)}. Lleva entre 10 y 15 minutos.</p><button class="btn" id="dl" type="button">Descargar ${esc(DN)} (PDF)</button><div class="msg" id="dlmsg" role="status"></div></div>
+    ${d.slug === 'crea-y-vende-tu-app' ? '<div class="card"><h2>Bonus: Cómo ofrecer tu app en redes sociales</h2><p>Las técnicas que uso para mis productos, mis redes y mis clientes, de forma orgánica y con publicidad digital. Diez temas con fichas para completar.</p><a class="btn" href="/bonus-ofrece-tu-app" style="text-decoration:none">Entrar al bonus</a></div>' : ''}
     <div class="card pronto"><span class="tag">Próximamente</span><h2>Clases grabadas y tutoriales</h2><p>Muy pronto vas a encontrar acá las clases grabadas y los tutoriales que necesites para avanzar con tu sistema.</p></div>`;
   document.getElementById('dl').onclick = e => descargar(e.currentTarget);
 })();
