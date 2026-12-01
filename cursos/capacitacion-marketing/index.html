@@ -346,7 +346,7 @@ const CONFIG = {
     precioUsd: 299,                   // PayPal
   },
 };
-function ctTrack(event_type, extra) {
+function ctTrack(event_type, extra) { try { if (localStorage.getItem('ct_yo') === '1') return; } catch (e) {}
   try {
     let id = 'sin-sesion';
     try { id = localStorage.getItem('ct_session_id') || (localStorage.setItem('ct_session_id', crypto.randomUUID()), localStorage.getItem('ct_session_id')); } catch (e) {}

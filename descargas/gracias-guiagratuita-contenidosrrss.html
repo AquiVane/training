@@ -160,7 +160,7 @@ footer{background:var(--bg);padding:32px 28px;color:var(--txt2);font-size:12px;b
 // Página de gracias del lead magnet de Estrategia de Contenido (segunda mitad del miniembudo).
 // Entrega la guía y, después de bajarla, lleva a la landing de venta del programa completo.
 const CORE_API = 'https://cosmart-training-core.conglomeradocosmart.workers.dev';
-function ctTrack(event_type) {
+function ctTrack(event_type) { try { if (localStorage.getItem('ct_yo') === '1') return; } catch (e) {}
   try {
     let id = 'sin-sesion';
     try { id = localStorage.getItem('ct_session_id') || id; } catch (e) {}
