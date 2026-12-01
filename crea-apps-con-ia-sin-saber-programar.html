@@ -314,7 +314,7 @@ function ctSessionId() {
   try { let id = localStorage.getItem('ct_session_id'); if (!id) { id = crypto.randomUUID(); localStorage.setItem('ct_session_id', id); } return id; }
   catch (e) { return 'sin-sesion'; }
 }
-function ctTrack(event_type, extra) {
+function ctTrack(event_type, extra) { try { if (localStorage.getItem('ct_yo') === '1') return; } catch (e) {}
   try { fetch(`${CORE_API}/track`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive: true,
     body: JSON.stringify({ session_id: ctSessionId(), sitio: 'training', event_type, path: location.pathname, ref: document.referrer || null, ...(extra || {}) }) }).catch(() => {}); } catch (e) {}
 }

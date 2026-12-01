@@ -268,7 +268,7 @@ const CORE_API = 'https://cosmart-training-core.conglomeradocosmart.workers.dev'
 /* Producto propio «crea-y-vende-tu-app» (alta en el core y en MP el 24/11; mismo precio, checkout y reserva que la mentoría; diagnóstico propio). */
 const PRODUCTO = { slug: 'crea-y-vende-tu-app', nombre: 'Crea y vende tu app', precio: null, precioUsd: 1997 };
 function ctSessionId() { try { let id = localStorage.getItem('ct_session_id'); if (!id) { id = crypto.randomUUID(); localStorage.setItem('ct_session_id', id); } return id; } catch (e) { return 'sin-sesion'; } }
-function ctTrack(t, x) { try { fetch(`${CORE_API}/track`, { method:'POST', headers:{'Content-Type':'application/json'}, keepalive:true, body: JSON.stringify({ session_id: ctSessionId(), event_type: t, path: location.pathname, ref: document.referrer || null, ...(x||{}) }) }).catch(()=>{}); } catch (e) {} }
+function ctTrack(t, x) { try { if (localStorage.getItem('ct_yo') === '1') return; } catch (e) {} try { fetch(`${CORE_API}/track`, { method:'POST', headers:{'Content-Type':'application/json'}, keepalive:true, body: JSON.stringify({ session_id: ctSessionId(), event_type: t, path: location.pathname, ref: document.referrer || null, ...(x||{}) }) }).catch(()=>{}); } catch (e) {} }
 ctTrack('page_view', { slug: PRODUCTO.slug });
 async function comprar(ev, donde) {
   if (ev) ev.preventDefault();
