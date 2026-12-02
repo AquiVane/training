@@ -75,21 +75,23 @@ async function acceso() {
   }
   return '';
 }
+let BV = false; // clases grabadas: el turno es la llamada de bienvenida
 function confirmada(r) {
   const ics = `${CORE}/mentoria/ics?t=${encodeURIComponent(T)}`;
-  pantalla(`<div class="card ok estado"><h2>¡Tu primera sesión está confirmada!</h2><div class="when">${esc(fmt(r.fecha))} · ${esc(r.rango)} hs<br><small style="font-weight:500;font-size:15px">Hora de Argentina (UTC-3) · 90 minutos · online y en vivo</small></div><p>Te enviamos un mail con la confirmación y el evento para tu calendario. El enlace de la videollamada te llega por mail antes de la sesión.</p><a class="btn" href="${ics}" style="text-decoration:none">Agregar a mi calendario</a><br><a class="btn" href="${CORE}/mentoria/autodiagnostico?t=${encodeURIComponent(T)}" style="text-decoration:none;background:transparent;border:2px solid #fff;box-shadow:none;margin-top:12px">Descargar mi autodiagnóstico (PDF)</a><p class="pie">Completalo antes de la sesión: te ayuda a elegir el problema de tu negocio con el que vamos a trabajar.</p><p class="pie">Si necesitás cambiar el horario, respondé el mail de confirmación. Tu programa también está en <a href="/mi-mentoria" style="text-decoration:underline">Mi mentoría</a> cuando entres a tu cuenta de Training.</p></div>`);
+  pantalla(`<div class="card ok estado"><h2>¡Tu ${BV ? 'llamada de bienvenida' : 'primera sesión'} está confirmada!</h2><div class="when">${esc(fmt(r.fecha))} · ${esc(r.rango)} hs<br><small style="font-weight:500;font-size:15px">Hora de Argentina (UTC-3) · online y en vivo</small></div><p>Te enviamos un mail con la confirmación y el evento para tu calendario. El enlace de la videollamada te llega por mail antes de la ${BV ? 'llamada' : 'sesión'}.</p><a class="btn" href="${ics}" style="text-decoration:none">Agregar a mi calendario</a><br><a class="btn" href="${CORE}/mentoria/autodiagnostico?t=${encodeURIComponent(T)}" style="text-decoration:none;background:transparent;border:2px solid #fff;box-shadow:none;margin-top:12px">Descargar mi autodiagnóstico (PDF)</a><p class="pie">Completalo antes de la sesión: te ayuda a elegir el problema de tu negocio con el que vamos a trabajar.</p><p class="pie">Si necesitás cambiar el horario, respondé el mail de confirmación. Tu programa también está en <a href="/mi-mentoria" style="text-decoration:underline">Mi mentoría</a> cuando entres a tu cuenta de Training.</p></div>`);
 }
 function render(d) {
+  BV = d.slug === 'crea-y-vende-tu-app-grabada';
   if (d.reserva) return confirmada(d.reserva);
   const dias = d.slots.filter(x => x.turnos.some(t => t.disponible));
-  if (!dias.length) return pantalla('<div class="card estado"><h1 style="font-size:26px">Por ahora no hay horarios libres</h1><p>Escribí a <a href="mailto:vaneh@cosmart.com.ar" style="text-decoration:underline">vaneh@cosmart.com.ar</a> y coordinamos tu primera sesión.</p></div>');
-  pantalla(`<h1>Elegí el día y la hora de tu primera sesión</h1><p class="sub">Tu compra está confirmada. La sesión dura 90 minutos, es online y en vivo. Horarios de Argentina (UTC-3).</p>
+  if (!dias.length) return pantalla('<div class="card estado"><h1 style="font-size:26px">Por ahora no hay horarios libres</h1><p>Escribí a <a href="mailto:vaneh@cosmart.com.ar" style="text-decoration:underline">vaneh@cosmart.com.ar</a> y coordinamos tu ' + (BV ? 'llamada de bienvenida' : 'primera sesión') + '.</p></div>');
+  pantalla(`<h1>${BV ? 'Elige el día y la hora de tu llamada de bienvenida' : 'Elegí el día y la hora de tu primera sesión'}</h1><p class="sub">Tu compra está confirmada. ${BV ? 'En esta llamada definimos tu idea y acordamos las consultas de tus 45 días. Es online y en vivo.' : 'La sesión dura 90 minutos, es online y en vivo.'} Horarios de Argentina (UTC-3).</p>
   <div class="dias" id="dias">${dias.map(x => `<div class="dia"><strong>${esc(x.dia)} ${esc(fmt(x.fecha))}</strong><div class="turnos">${x.turnos.map(t => `<button type="button" class="t" ${t.disponible ? '' : 'disabled'} data-f="${x.fecha}" data-h="${t.hora}" aria-pressed="false">${t.hora} hs<small>${t.disponible ? 'libre' : 'ocupado'}</small></button>`).join('')}</div></div>`).join('')}</div>
   <p class="pie" style="margin:0 0 14px">¿Necesitás otro horario? Escribí a <a href="mailto:vaneh@cosmart.com.ar" style="text-decoration:underline">vaneh@cosmart.com.ar</a> y lo coordinamos.</p>
   <div class="card"><div class="sel" id="sel">Elegí un horario arriba.</div>
   <label for="nombre">Tu nombre</label><input id="nombre" autocomplete="name" maxlength="80">
   <label for="tel">Teléfono o WhatsApp (opcional)</label><input id="tel" type="tel" autocomplete="tel" maxlength="40" inputmode="tel">
-  <button class="btn" id="ok" type="button">Confirmar mi sesión</button><div class="msg" id="msg" role="status" aria-live="polite"></div></div>`);
+  <button class="btn" id="ok" type="button">${BV ? 'Confirmar mi llamada' : 'Confirmar mi sesión'}</button><div class="msg" id="msg" role="status" aria-live="polite"></div></div>`);
   document.querySelectorAll('.t:not(:disabled)').forEach(b => b.onclick = () => {
     document.querySelectorAll('.t').forEach(x => x.setAttribute('aria-pressed', 'false')); b.setAttribute('aria-pressed', 'true');
     elegido = { fecha: b.dataset.f, hora: b.dataset.h }; document.getElementById('sel').textContent = 'Elegiste: ' + fmt(elegido.fecha) + ' a las ' + elegido.hora + ' hs';
@@ -109,7 +111,7 @@ async function reservar() {
     msg.className = 'msg er'; msg.textContent = (d && d.error) || 'No pudimos reservar. Probá de nuevo.';
     if (r.status === 409) cargar();
   } catch (e) { msg.className = 'msg er'; msg.textContent = 'No pudimos conectar. Probá de nuevo en un momento.'; }
-  btn.disabled = false; btn.textContent = 'Confirmar mi sesión';
+  btn.disabled = false; btn.textContent = BV ? 'Confirmar mi llamada' : 'Confirmar mi sesión';
 }
 async function cargar() {
   try {
