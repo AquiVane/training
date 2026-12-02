@@ -1,5 +1,11 @@
 # HANDOFF — training (frontend, training.cosmart.com.ar)
 
+## 02/12 — Mentoría «Crea y vende tu app» versión CLASES GRABADAS, USD 197 (pedido de Vaneh)
+- Producto NUEVO `crea-y-vende-tu-app-grabada` (core `COURSES` + `APP_GRABADA_SLUG` en `PRECIOS_USD_DIA` = 197, y en `mp-productos-ganadores` `PRODUCTOS`/nombres/`MENTORIA_SLUGS`). La mentoría en vivo `crea-y-vende-tu-app` queda como está (USD 1.997).
+- Landing nueva `crea-y-vende-tu-app-clases-grabadas.html` (copia adaptada, indexable, con sitemap y llms.txt): clases grabadas + llamada de bienvenida + consultas en vivo cada 15 días durante 45 días. Preview aprobado en artifact. Texto: las clases «se van sumando» (el contenido grabado TODAVÍA NO EXISTE: cargarlo y avisar a quienes compren).
+- El turno de `reserva-mentoria` para este producto es la LLAMADA DE BIENVENIDA (mismos turnos); las consultas cada 15 días y los 45 días los coordina Vaneh con cada persona (no hay sistema de turnos nuevo). `mi-mentoria.html`, `reserva-mentoria.html`, `carrito.html` y los mails del core (`curso.bienvenida`) están adaptados. El bonus de redes también se habilita con este producto.
+- Pendiente: ebook low cost con el contenido de la mentoría (precio y alcance sin definir); cargar las clases grabadas; compra de prueba.
+
 ## 23/11 — Checkouts: el precio en dólares se ve también en mobile (pedido de Vaneh)
 - **Problema:** en mobile solo se veía el precio en pesos (el USD aparecía recién al tocar la pestaña PayPal, o muy chico y gris).
 - **Arreglo:** `carrito.html` (USD debajo de cada ítem y línea «USD X si pagás en dólares con PayPal» bajo el total, legible), `contenidosrrss.html` y `cursos/contenidosrrss/index.html` (línea «o USD X si pagás en dólares (PayPal)» en la caja de pesos + el USD en la barra fija de abajo `.smob`; se sincroniza solo con el precio USD vía MutationObserver, incluso con código de descuento), `productos-ganadores.html` (USD en la barra fija `.mobile-cta-bar`), `404.html` (USD de la barra fija más legible). En otros repos: `cosmart/productos-ganadores.html` y `desing/como-hacer-una-pagina-web-de-venta.html` (misma línea en la caja de pesos).
