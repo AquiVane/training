@@ -1,5 +1,8 @@
 # HANDOFF — training (frontend, training.cosmart.com.ar)
 
+## 06/12 — «Crea y vende tu app» vuelve a USD 197 (pedido de Vaneh)
+- Había quedado en USD 1.997 desde el 28/11. Vuelve a 197 en la landing `crea-y-vende-tu-app.html`, el upsell de `carrito.html`, `llms.txt` y en el core (`PRECIOS_USD_DIA[APP_SLUG]` + `precioUsd`, desplegado desde `main`). «Tu negocio, tu sistema» sigue en 1.997; las clases grabadas en 197.
+
 ## 02/12 — Mentoría «Crea y vende tu app» versión CLASES GRABADAS, USD 197 (pedido de Vaneh)
 - Producto NUEVO `crea-y-vende-tu-app-grabada` (core `COURSES` + `APP_GRABADA_SLUG` en `PRECIOS_USD_DIA` = 197, y en `mp-productos-ganadores` `PRODUCTOS`/nombres/`MENTORIA_SLUGS`). La mentoría en vivo `crea-y-vende-tu-app` queda como está (USD 1.997).
 - Landing nueva `crea-y-vende-tu-app-clases-grabadas.html` (copia adaptada, indexable, con sitemap y llms.txt): clases grabadas + llamada de bienvenida + consultas en vivo cada 15 días durante 45 días. Preview aprobado en artifact. Texto: las clases «se van sumando» (el contenido grabado TODAVÍA NO EXISTE: cargarlo y avisar a quienes compren).
