@@ -8,6 +8,8 @@
 - Tests nuevos `test/llamada-agenda.test.js`; core 148/148. **Deploy MANUAL con aviso a Vaneh: core y `cosmart-training` (legacy).** Antes revisar ramas de otras sesiones.
 - **Pendiente / a decidir:** las FAQ de las dos landings todavía hablan de «después de pagar» (diagnóstico, reservar sesiones); la reserva de la primera sesión sigue pagando por el flujo viejo (`reserva-mentoria`) para quien ya compró. Cómo se cobra tras la llamada lo define Vaneh.
 
+- **Choque resuelto (06/12):** la sesión que volvió «Crea y vende tu app» a USD 197 tocó las mismas líneas de precio. Se mantuvo la versión SIN precio («Ver más info» + llamada de 20 min) por el último pedido de Vaneh; el 197 del backend solo rige para la versión grabada. Si Vaneh quiere vender la mentoría en vivo a 197 online, hay que revertir eso a propósito.
+
 ## 06/12 — «Crea y vende tu app» vuelve a USD 197 (pedido de Vaneh)
 - Había quedado en USD 1.997 desde el 28/11. Vuelve a 197 en la landing `crea-y-vende-tu-app.html`, el upsell de `carrito.html`, `llms.txt` y en el core (`PRECIOS_USD_DIA[APP_SLUG]` + `precioUsd`, desplegado desde `main`). «Tu negocio, tu sistema» sigue en 1.997; las clases grabadas en 197.
 
