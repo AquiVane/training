@@ -102,7 +102,7 @@ footer img{margin:0 auto 10px;height:28px;width:auto}
   <ul class="bene">
     <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Una llamada de 20 minutos, por Meet.</li>
     <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Sin pago previo y sin compromiso.</li>
-    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Elegís vos el día. Es a las 11:00 (hora de Argentina).</li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Elegís vos el día que mejor te quede.</li>
   </ul>
 </div></section>
 
@@ -125,13 +125,15 @@ footer img{margin:0 auto 10px;height:28px;width:auto}
       <label for="nombre">Nombre</label><input id="nombre" autocomplete="name" maxlength="80" placeholder="Tu nombre">
       <label for="email">Email</label><input id="email" type="email" autocomplete="email" maxlength="120" placeholder="tu@email.com" inputmode="email">
       <label for="wa">WhatsApp <i>(opcional)</i></label><input id="wa" type="tel" autocomplete="tel" maxlength="40" placeholder="+54 9 11 ..." inputmode="tel">
+      <label for="redes">Tus redes sociales</label><input id="redes" autocomplete="off" maxlength="200" placeholder="@tuusuario en Instagram, TikTok, etc.">
+      <label for="sitio">Sitio web <i>(opcional)</i></label><input id="sitio" type="text" autocomplete="url" maxlength="200" placeholder="www.tusitio.com" inputmode="url">
       <label for="interes">¿Sobre qué mentoría querés saber más? <i>(opcional)</i></label>
       <select id="interes">
         <option value="">Todavía no lo sé</option>
         <option value="Tu negocio, tu sistema">Tu negocio, tu sistema</option>
         <option value="Crea y vende tu app">Crea y vende tu app</option>
       </select>
-      <label for="consulta">¿Qué te gustaría resolver en la llamada? <i>(opcional)</i></label><textarea id="consulta" maxlength="1000" placeholder="Contame en qué punto estás o qué dudas tenés"></textarea>
+      <label for="consulta">¿Qué te gustaría resolver en la llamada? <i>(opcional)</i></label><textarea id="consulta" maxlength="700" placeholder="Contame en qué punto estás o qué dudas tenés"></textarea>
       <button class="btn" id="enviar" type="button">Confirmar mi llamada</button>
       <p class="msg" id="msg" role="alert"></p>
       <p class="nota">Te llega la confirmación por mail, con el enlace de Meet y el evento para tu calendario.</p>
@@ -146,7 +148,7 @@ footer img{margin:0 auto 10px;height:28px;width:auto}
   <p class="vermas">Mientras tanto, mirá las mentorías: <a href="/haz-tu-propio-sistema-para-tu-negocio">Tu negocio, tu sistema</a> · <a href="/crea-y-vende-tu-app">Crea y vende tu app</a></p>
 </div></section>
 </main>
-<footer><div class="w"><img src="/images/system-operating-ia/logo-cosmart.webp" alt="COSMART Training" width="120" height="30" loading="lazy"><p>COSMART Training · Formación práctica para emprendedores y negocios.</p></div></footer>
+<footer><div class="w"><img src="/images/system-operating-ia/logo-cosmart.webp" alt="COSMART Training" width="120" height="30" loading="lazy"><p>Formación práctica y asesoramiento para emprendedores, artistas y profesionales.</p></div></footer>
 <script>
 const CORE_API = 'https://cosmart-training-core.conglomeradocosmart.workers.dev';
 function ctSessionId(){try{let id=localStorage.getItem('ct_session_id');if(!id){id=crypto.randomUUID();localStorage.setItem('ct_session_id',id);}return id;}catch(e){return 'sin-sesion';}}
@@ -214,9 +216,12 @@ $('enviar').onclick=function(){
   var nombre=$('nombre').value.trim(),email=$('email').value.trim();
   if(!nombre){msg.textContent='Escribí tu nombre.';$('nombre').focus();return;}
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){msg.textContent='Revisá tu email.';$('email').focus();return;}
+  var redes=$('redes').value.trim(),sitio=$('sitio').value.trim();
+  if(!redes){msg.textContent='Contame cuáles son tus redes sociales.';$('redes').focus();return;}
+  var cons=('Redes: '+redes+(sitio?'\nSitio web: '+sitio:'')+($('consulta').value.trim()?'\n\n'+$('consulta').value.trim():'')).slice(0,1000);
   btn.disabled=true;btn.textContent='Reservando…';
   ctTrack('cta_click',{slug:'agenda-tu-llamada',donde:'confirmar'});
-  fetch(CORE_API+'/llamada/reservar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fecha:SEL,nombre:nombre,email:email,whatsapp:$('wa').value,consulta:$('consulta').value,interes:$('interes').value})})
+  fetch(CORE_API+'/llamada/reservar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fecha:SEL,nombre:nombre,email:email,whatsapp:$('wa').value,consulta:cons,interes:$('interes').value})})
   .then(function(r){return r.json().then(function(d){return{ok:r.ok,d:d}})})
   .then(function(x){
     if(!x.ok){msg.textContent=(x.d&&x.d.error)||'No pudimos reservar. Intentá de nuevo.';btn.disabled=false;btn.textContent='Confirmar mi llamada';if(x.d&&/reservado|disponible/.test(x.d.error||'')){cargar();}return;}
