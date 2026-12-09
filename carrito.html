@@ -512,8 +512,8 @@ function renderUpsell() {
       </div>
     </div>`;
   }
-  // Quien paga el cuaderno «Crea apps con IA sin saber programar» ve la mentoría «Crea y vende tu app» (USD 197).
-  // No se suma al mismo pago: la mentoría tiene su propio checkout y reserva, así que lleva a su página de venta.
+  // Quien paga el cuaderno «Crea apps con IA sin saber programar» ve la mentoría «Crea y vende tu app» .
+  // No se suma al mismo pago: la mentoría ya no se vende online (05/12): lleva a su página, que invita a agendar una llamada.
   if (enCarrito.has('crea-apps-con-ia-sin-saber-programar')) {
     return `
     <div class="upsell-box" style="background:#0D2B6B;border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:16px;color:#fff">
@@ -522,9 +522,9 @@ function renderUpsell() {
         <div style="flex:1 1 220px">
           <div class="ui-name" style="color:#fff">Mentoría «Crea y vende tu app»</div>
           <div class="ui-price" style="color:#fff">3 sesiones en vivo de 90 minutos para crear tu app con Claude Code y probarla.</div>
-          <div class="ui-price" style="font-weight:700;color:#fff">USD 197 · pago único</div>
+          <div class="ui-price" style="font-weight:700;color:#fff">Consulta por más info en una llamada de 20 minutos.</div>
         </div>
-        <a class="ui-btn" href="/crea-y-vende-tu-app" style="background:#E02020;color:#fff;text-align:center">Conocer la mentoría</a>
+        <a class="ui-btn" href="/crea-y-vende-tu-app" style="background:#E02020;color:#fff;text-align:center">Ver más info</a>
       </div>
     </div>`;
   }
