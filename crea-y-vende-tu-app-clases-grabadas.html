@@ -16,7 +16,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Service","name":"Crea y vende tu app con IA — clases grabadas","description":"Aprende a crear tu propia app con IA y a prepararla para generar ingresos, aunque no sepas programar. Clases grabadas con el método 4D y consultas en vivo. Pago único USD 197.","url":"https://training.cosmart.com.ar/crea-y-vende-tu-app-clases-grabadas","provider":{"@type":"Organization","name":"COSMART Training","url":"https://training.cosmart.com.ar"},"inLanguage":"es","offers":{"@type":"Offer","price":"197","priceCurrency":"USD","url":"https://training.cosmart.com.ar/crea-y-vende-tu-app-clases-grabadas"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Necesito saber programar?","acceptedAnswer":{"@type":"Answer","text":"No. La mentoría está pensada para personas sin conocimientos previos de programación."}},{"@type":"Question","name":"¿Voy a terminar con una app funcionando?","acceptedAnswer":{"@type":"Answer","text":"Vamos a trabajar para desarrollar una primera versión básica. El grado de avance depende de la complejidad de tu idea y de tu práctica entre clases."}},{"@type":"Question","name":"¿Me garantiza ingresos?","acceptedAnswer":{"@type":"Answer","text":"No. Te enseño a crear tu app y a pensarla para ofrecerla, pero los resultados económicos dependen de tu idea, tu público y tu constancia. No prometemos ganancias."}},{"@type":"Question","name":"¿Y si todavía no sé qué app quiero hacer?","acceptedAnswer":{"@type":"Answer","text":"No hay problema: en la llamada de bienvenida trabajamos juntos para descubrir una idea. Después de pagar vas a completar un diagnóstico inicial donde puedes indicar que todavía no lo sabes."}},{"@type":"Question","name":"¿Cuánto tiempo necesito?","acceptedAnswer":{"@type":"Answer","text":"Avanzas a tu ritmo con las clases grabadas y te sumas a las consultas en vivo cuando las acordamos. Con unas horas por semana alcanza."}},{"@type":"Question","name":"¿Necesito pagar alguna herramienta?","acceptedAnswer":{"@type":"Answer","text":"Claude Code no está disponible en el plan gratuito de Claude: hace falta un plan pago que lo incluya, y se contrata directamente con Anthropic, aparte del precio de la mentoría."}},{"@type":"Question","name":"¿Cómo reservo las sesiones?","acceptedAnswer":{"@type":"Answer","text":"Después de confirmar tu compra, eliges directamente entre los días y horarios disponibles para tu primera sesión."}}]}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="image" href="/images/haz-tu-propio-sistema/hero.webp" fetchpriority="high">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--navy:#0D2B6B;--blue:#1A4DAA;--sky:#3A8FC7;--deep:#060F22;--ink:#091C47;--red:#E02020;--red2:#FF3535;--serif:'Playfair Display',Georgia,serif;--sans:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -149,9 +149,49 @@ footer img{height:30px;width:auto;margin:0 auto 10px}
 .pq .card p{font-size:15.5px;margin:0;color:rgba(255,255,255,.92)}
 .ses{list-style:none;display:grid;gap:12px;margin-top:20px}.ses li{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start}.ses b{background:var(--red);border-radius:10px;padding:6px 12px;font-weight:800;font-size:13px;white-space:nowrap;margin-top:2px}
 
+
+/* ═══ TUNEO 10/12/2026: misma onda de la home de COSMART (Inter, fondo oscuro con luces, degradado animado, vidrio, botones píldora). Solo estilo: no cambia textos, links ni el flujo de compra ═══ */
+:root{--serif:'Inter',system-ui,sans-serif;--sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;--orange:#ff8a3d;--skyl:#6fc3ff;--glass:rgba(255,255,255,.05);--borde:rgba(255,255,255,.1)}
+body{background:#060f22;-webkit-font-smoothing:antialiased}
+.blob{position:fixed;width:340px;height:340px;border-radius:50%;filter:blur(100px);opacity:.28;z-index:-1;pointer-events:none;animation:tfloat 16s ease-in-out infinite alternate}
+.blob.b1{background:#E3000F;top:-140px;right:-160px}.blob.b2{background:#2f6bff;bottom:-160px;left:-180px;animation-delay:-8s}
+@keyframes tfloat{to{transform:translate(-50px,70px) scale(1.12)}}
+@keyframes tshine{to{background-position:300% 0}}
+h1,h2,h3{font-family:'Inter',system-ui,sans-serif;letter-spacing:-.04em;line-height:1.05}
+h2{font-weight:800}
+.hero h1{font-weight:800;letter-spacing:-.045em}
+.hero h1 em{background:linear-gradient(90deg,#ff2a36,var(--orange),var(--skyl),var(--orange),#ff2a36);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:tshine 7s linear infinite}
+.hero h1 em::after{display:none}
+.eyebrow{background:none;padding:0;border-radius:0;color:#ff2a36;font-size:11px;letter-spacing:.16em;display:inline-flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:28px;height:1px;background:linear-gradient(90deg,#ff2a36,var(--orange),var(--skyl));flex:none}
+.tag{background:rgba(255,42,54,.16);border:1px solid rgba(255,42,54,.45)}
+.nav{background:rgba(6,15,34,.72)}
+.btn{border-radius:999px;background:linear-gradient(180deg,#f01420,#c4000d);border:1px solid rgba(255,255,255,.18);box-shadow:0 10px 28px -8px rgba(227,0,15,.65)}
+.card,.ej,.pq .card{background:var(--glass);border:1px solid var(--borde);border-radius:20px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:transform .3s,border-color .3s,background .3s}
+.card:hover{transform:translateY(-3px);border-color:rgba(255,42,54,.6);background:rgba(255,255,255,.075)}
+.inv .card:hover{transform:none}
+.inv .card{border-color:rgba(255,42,54,.35)}
+.inv .precio{background:linear-gradient(90deg,#ff2a36,var(--orange),var(--skyl),var(--orange),#ff2a36);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:tshine 7s linear infinite}
+.inv .precio small{-webkit-text-fill-color:#fff;color:#fff}
+.inv .nom{color:#fff}
+.pasos .n{background:linear-gradient(180deg,#f01420,#c4000d);box-shadow:0 0 0 5px rgba(227,0,15,.18)}
+.pasos li::before{border-color:rgba(255,255,255,.22)}
+.ses b{background:rgba(255,42,54,.16);border:1px solid rgba(255,42,54,.45);border-radius:999px}
+.inc li{background:var(--glass);border:1px solid var(--borde);border-radius:18px;padding:14px;transition:border-color .3s}
+.inc li:hover{border-color:rgba(255,42,54,.6)}
+.aclara{border-top-color:var(--borde)}
+.faq details{border-bottom-color:var(--borde)}
+.faq summary::after{color:#ff2a36}
+.final{background:radial-gradient(ellipse at 50% 0%,rgba(227,0,15,.18),transparent 60%),radial-gradient(ellipse at 20% 100%,rgba(47,107,255,.14),transparent 60%)}
+section+section{border-top:1px solid var(--borde)}
+footer{border-top-color:var(--borde)}
+.barra{background:rgba(6,15,34,.86);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+@media(max-width:899px){.hero .eyebrow{background:rgba(6,15,34,.82);border:1px solid rgba(255,42,54,.45);padding:8px 12px;border-radius:999px}.hero .eyebrow::before{display:none}}
+@media(prefers-reduced-motion:reduce){.blob,.hero h1 em,.inv .precio{animation:none!important}}
 </style>
 </head>
 <body>
+<div class="blob b1" aria-hidden="true"></div><div class="blob b2" aria-hidden="true"></div>
 <header class="nav"><div class="w">
   <a href="/" aria-label="COSMART Training, inicio"><img src="/images/system-operating-ia/logo-cosmart.webp" alt="COSMART Training" width="120" height="30"></a>
   <ul><li><a href="#para-quien">Para quién</a></li><li><a href="#metodo">Método 4D</a></li><li><a href="#sesiones">Recorrido</a></li><li><a href="#incluye">Incluye</a></li><li><a href="#sobre-mi">Sobre mí</a></li><li><a href="#faq">Preguntas</a></li></ul>
