@@ -15,7 +15,7 @@
 <meta property="og:image" content="https://training.cosmart.com.ar/images/haz-tu-propio-sistema/og-haz-tu-propio-sistema.jpg?v=3"><meta property="og:site_name" content="COSMART Training"><meta property="og:locale" content="es_AR"><meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"Agenda tu llamada","url":"https://training.cosmart.com.ar/agenda-tu-llamada","inLanguage":"es","description":"Llamada de 20 minutos por Meet para conocer la mentoría de COSMART Training y resolver dudas.","isPartOf":{"@type":"WebSite","name":"COSMART Training","url":"https://training.cosmart.com.ar/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"COSMART Training","item":"https://training.cosmart.com.ar/"},{"@type":"ListItem","position":2,"name":"Agenda tu llamada","item":"https://training.cosmart.com.ar/agenda-tu-llamada"}]}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
 <style>
 :root{--navy:#0D2B6B;--blue:#1A4DAA;--sky:#3A8FC7;--deep:#060F22;--ink:#091C47;--red:#E02020;--serif:'Playfair Display',Georgia,serif;--sans:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -87,16 +87,40 @@ textarea{min-height:90px;resize:vertical}
 footer{padding:24px 0 40px;text-align:center;font-size:13.5px;color:rgba(255,255,255,.8)}
 footer img{margin:0 auto 10px;height:28px;width:auto}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+/* ═══ TUNEO 11/12/2026: misma onda de la home de COSMART (Inter, fondo oscuro con luces, degradado animado, vidrio, botones píldora). Solo estilo: no cambia textos, links ni el flujo de reserva ═══ */
+:root{--serif:'Inter',system-ui,sans-serif;--sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;--orange:#ff8a3d;--skyl:#6fc3ff;--glass:rgba(255,255,255,.05);--borde:rgba(255,255,255,.1)}
+body{background:#060f22;-webkit-font-smoothing:antialiased}
+.blob{position:fixed;width:340px;height:340px;border-radius:50%;filter:blur(100px);opacity:.28;z-index:-1;pointer-events:none;animation:tfloat 16s ease-in-out infinite alternate}
+.blob.b1{background:#E3000F;top:-140px;right:-160px}.blob.b2{background:#2f6bff;bottom:-160px;left:-180px;animation-delay:-8s}
+@keyframes tfloat{to{transform:translate(-50px,70px) scale(1.12)}}
+@keyframes tshine{to{background-position:300% 0}}
+h1,h2{font-family:'Inter',system-ui,sans-serif;letter-spacing:-.04em;line-height:1.05}
+h1{font-weight:800;letter-spacing:-.045em}
+h1 em{font-style:normal;background:linear-gradient(90deg,#ff2a36,var(--orange),var(--skyl),var(--orange),#ff2a36);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:tshine 7s linear infinite}
+.card h2{font-weight:800}
+.nav{background:rgba(6,15,34,.72)}
+.btn{border-radius:999px;background:linear-gradient(180deg,#f01420,#c4000d);border:1px solid rgba(255,255,255,.18);box-shadow:0 10px 28px -8px rgba(227,0,15,.65)}
+.card{background:var(--glass);border:1px solid var(--borde);border-radius:20px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.cal{background:rgba(255,255,255,.04);border-color:var(--borde);border-radius:16px}
+.cal-top button{border-radius:999px}
+.cd.libre{background:var(--blue);border-color:rgba(255,255,255,.4)}
+.hr,.dia{background:rgba(255,255,255,.05);border-color:var(--borde);border-radius:14px}
+.hr[aria-pressed=true],.dia[aria-pressed=true]{background:var(--blue)}
+input,textarea,select{background:rgba(6,15,34,.7);border-color:rgba(255,255,255,.22);border-radius:12px}
+input:focus,textarea:focus,select:focus{outline:2px solid #ff2a36;border-color:#ff2a36}
+footer{border-top:1px solid var(--borde)}
+@media(prefers-reduced-motion:reduce){.blob,h1 em{animation:none!important}}
 </style>
 </head>
 <body>
+<div class="blob b1" aria-hidden="true"></div><div class="blob b2" aria-hidden="true"></div>
 <header class="nav"><div class="w">
   <a href="/" aria-label="COSMART Training, inicio"><img src="/images/system-operating-ia/logo-cosmart.webp" alt="COSMART Training" width="120" height="30"></a>
   <a class="volver" href="/crea-y-vende-tu-app">Ver la mentoría</a>
 </div></header>
 <main>
 <section class="hero"><div class="w intro">
-  <h1>Sacate tus dudas.<br>Agenda tu llamada.</h1>
+  <h1>Sacate tus dudas.<br><em>Agenda tu llamada.</em></h1>
   <p>La mentoría es personalizada, así que lo mejor es que lo hablemos. En una llamada de 20 minutos por Meet te cuento un poco más a fondo cómo es, qué incluye y si es lo que necesitás para tu momento.</p>
   <p>Vos preguntás lo que quieras. Yo te explico todo.</p>
   <ul class="bene">
