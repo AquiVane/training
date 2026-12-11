@@ -780,3 +780,6 @@ Aplicado (clase `.aro-foto`, con zoom) en: home (instructora, ahora círculo), c
 ## Auditoría de seguridad (16/11/2026) — rama `claude/apps-software-audit-dzjgp7`
 - `_headers` con headers de seguridad (nosniff, HSTS, Referrer-Policy, Permissions-Policy, CSP solo `frame-ancestors/base-uri/object-src`) en todos los sitios de Pages. Sin CSP de scripts a propósito: rompería MP/PayPal.
 - Testimonios: escapados al renderizar (index, contenidosrrss, productos-ganadores, 404); `stars` acotado a 1-5. Detalle y pendientes en el HANDOFF de `cosmart-workers`.
+
+## 11/12 — «Agenda tu llamada» con la estética de la home
+- `agenda-tu-llamada.html`: bloque CSS "TUNEO 11/12/2026" (Inter, fondo `#060f22` con luces rojo/azul, "Agenda tu llamada." con degradado animado, tarjeta y calendario de vidrio, botón píldora, foco rojo en campos). Solo estilo: textos, calendario, reserva (`/llamada/slots`, `/llamada/reservar`) y tracking intactos. Probado a 390/768/1280 px sin desborde.
