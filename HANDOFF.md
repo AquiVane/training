@@ -783,3 +783,6 @@ Aplicado (clase `.aro-foto`, con zoom) en: home (instructora, ahora círculo), c
 
 ## 11/12 — «Agenda tu llamada» con la estética de la home
 - `agenda-tu-llamada.html`: bloque CSS "TUNEO 11/12/2026" (Inter, fondo `#060f22` con luces rojo/azul, "Agenda tu llamada." con degradado animado, tarjeta y calendario de vidrio, botón píldora, foco rojo en campos). Solo estilo: textos, calendario, reserva (`/llamada/slots`, `/llamada/reservar`) y tracking intactos. Probado a 390/768/1280 px sin desborde.
+
+## 16/12 — «Crea apps con IA sin saber programar» con la estética de la home
+- `crea-apps-con-ia-sin-saber-programar.html`: bloque CSS "TUNEO 16/12/2026" (Inter, fondo `#060f22` con luces rojo/azul, degradado animado en «sin saber programar» y en el precio, tarjetas de vidrio, botones píldora, tildes de línea blanca sin relleno, eyebrow rojo con línea). Solo estilo: textos, `comprar()` (carrito), tracking y links intactos (`#precio`, `/crea-y-vende-tu-app`, `/carrito`). Probado a 390/768/1280 px sin desborde. Nota: el error de consola «Invalid or unexpected token» ya existía antes del tuneo (se reproduce en `main`); no se investigó.

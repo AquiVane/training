@@ -126,7 +126,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="image" href="/images/crea-apps-con-ia-sin-saber-programar/portada.webp">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=DM+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 /* Identidad COSMART: azul marino #091C47, rojo #E02020, blanco. Playfair Display para títulos, DM Sans para texto. */
@@ -215,9 +215,41 @@ footer{background:var(--navy);padding:32px 20px;font-size:13px;color:rgba(255,25
   .footer-inner{flex-direction:column;justify-content:center;text-align:center}.footer-brand,.footer-links{justify-content:center}
 }
 .h-copy .quote{margin:22px 0 4px}.h-copy .quote h2{font-family:var(--serif);font-weight:800;color:#fff;line-height:1.2;font-size:clamp(1.15rem,2.4vw,1.5rem);margin-bottom:10px}.h-copy .quote p{font-size:16px;line-height:1.65;color:var(--ink2)}
+/* ═══ TUNEO 16/12/2026: misma onda de la home de COSMART (Inter, fondo oscuro con luces, degradado animado, vidrio, botones píldora). Solo estilo: no cambia textos, links ni el flujo de compra ═══ */
+:root{--serif:'Inter',system-ui,sans-serif;--sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;--orange:#ff8a3d;--skyl:#6fc3ff;--glass:rgba(255,255,255,.05);--borde:rgba(255,255,255,.1)}
+body{background:#060f22;-webkit-font-smoothing:antialiased}
+.blob{position:fixed;width:340px;height:340px;border-radius:50%;filter:blur(100px);opacity:.28;z-index:-1;pointer-events:none;animation:tfloat 16s ease-in-out infinite alternate}
+.blob.b1{background:#E3000F;top:-140px;right:-160px}.blob.b2{background:#2f6bff;bottom:-160px;left:-180px;animation-delay:-8s}
+@keyframes tfloat{to{transform:translate(-50px,70px) scale(1.12)}}
+@keyframes tshine{to{background-position:300% 0}}
+h1,h2,h3{letter-spacing:-.04em;line-height:1.05}
+.hero h1{font-weight:800;letter-spacing:-.045em}
+.sec h2,.col h3{font-weight:800}
+.top{background:rgba(6,15,34,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom-color:var(--borde)}
+.hero,.sec.soft,.caso,.cierre-sec{background:transparent}
+.hero{background-image:none}
+.hero h1 .t1 i{border-bottom:0;padding-bottom:0;background:linear-gradient(90deg,#ff2a36,var(--orange),var(--skyl),var(--orange),#ff2a36);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:tshine 7s linear infinite}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;color:#ff2a36;font-size:11px;letter-spacing:.16em}
+.eyebrow::before{content:"";width:28px;height:1px;background:linear-gradient(90deg,#ff2a36,var(--orange),var(--skyl));flex:none}
+.kicker{color:#ff2a36}
+.btn{border-radius:999px;background:linear-gradient(180deg,#f01420,#c4000d);border:1px solid rgba(255,255,255,.18);box-shadow:0 10px 28px -8px rgba(227,0,15,.65)}
+.btn:hover{background:linear-gradient(180deg,#ff2a36,#d4000f)}
+.hoja-check,.hoja,.ficha{background:var(--glass);border:1px solid var(--borde);border-radius:20px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.hoja-check svg{background:transparent;border:1px solid rgba(255,255,255,.2);stroke:rgba(255,255,255,.88);stroke-width:2.2}
+.hoja-check li,.fq{border-bottom-color:var(--borde)}
+.col{border-left-color:rgba(255,255,255,.14)}
+@media(max-width:900px){.col{border-top-color:rgba(255,255,255,.14)}}
+.quote{border-left-color:rgba(255,42,54,.6)}
+.faq summary::after{color:#ff2a36}
+.precio .actual{background:linear-gradient(90deg,#ff2a36,var(--orange),var(--skyl),var(--orange),#ff2a36);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:tshine 7s linear infinite}
+.cierre-sec{background-image:radial-gradient(ellipse at 50% 0%,rgba(227,0,15,.18),transparent 60%),radial-gradient(ellipse at 20% 100%,rgba(47,107,255,.14),transparent 60%)}
+.sec+.sec,.hero+main .sec:first-child{border-top:1px solid var(--borde)}
+footer{background:transparent;border-top-color:var(--borde)}
+@media(prefers-reduced-motion:reduce){.blob,.hero h1 .t1 i,.precio .actual{animation:none!important}}
 </style>
 </head>
 <body>
+<div class="blob b1" aria-hidden="true"></div><div class="blob b2" aria-hidden="true"></div>
 
 <header class="hero" id="top">
   <div class="wrap hero-grid">
