@@ -793,3 +793,6 @@ Aplicado (clase `.aro-foto`, con zoom) en: home (instructora, ahora círculo), c
 - Backend: magnet `kit-capcut` en el core (etiqueta «Kit edición Claude+CapCut», `sinSecuencia`). La profesión/negocio llega al CRM del Hub dentro de `origen` (no en `empresa`).
 - Archivos en R2 (`training-product-files`): `leadmagnets/kit-edicion-claude-capcut.zip` y `leadmagnets/guia-edicion-claude-capcut.pdf` (verificados SHA-256). La guía PDF se rediseñó con portada y cierre de marca COSMART (fondo azul oscuro). Para reemplazarlos con una versión nueva: workflow `upload-r2-file.yml` con la misma key.
 - Pendiente: el core tiene que estar DESPLEGADO con el magnet para que el formulario funcione (el deploy del core se consulta con Vaneh antes).
+
+## 18/12 — «Crea y vende tu app» (mentoría) con la estética de la home
+- `crea-y-vende-tu-app.html`: mismo bloque "TUNEO 18/12/2026" que ya tenía `crea-y-vende-tu-app-clases-grabadas.html` (Inter, fondo con luces, degradado animado en el título y el precio, tarjetas de vidrio, botones píldora). Etiquetas (`.tag`) y rótulos de sesiones (`.ses b`) quedan en rojo sólido (Vaneh no quiere cajas oscuras con borde rojo, «look IA»). Solo estilo: los 4 CTAs siguen yendo a `/agenda-tu-llamada?m=app` con `comprar(event,…)`. Probado a 390/768/1280 px sin desborde.
