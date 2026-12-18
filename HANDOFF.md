@@ -796,3 +796,5 @@ Aplicado (clase `.aro-foto`, con zoom) en: home (instructora, ahora círculo), c
 
 ## 18/12 — «Crea y vende tu app» (mentoría) con la estética de la home
 - `crea-y-vende-tu-app.html`: mismo bloque "TUNEO 18/12/2026" que ya tenía `crea-y-vende-tu-app-clases-grabadas.html` (Inter, fondo con luces, degradado animado en el título y el precio, tarjetas de vidrio, botones píldora). Etiquetas (`.tag`) y rótulos de sesiones (`.ses b`) quedan en rojo sólido (Vaneh no quiere cajas oscuras con borde rojo, «look IA»). Solo estilo: los 4 CTAs siguen yendo a `/agenda-tu-llamada?m=app` con `comprar(event,…)`. Probado a 390/768/1280 px sin desborde.
+## 18/12 — Guía gratis «Kit CapCut» con la estética de la home
+- `descargas/guiagratuita-kit-capcut.html`: bloque CSS "TUNEO 18/12/2026" (Inter, fondo con luces, degradado animado en «Claude y CapCut», formulario y tarjetas de vidrio, botones píldora, foco rojo). Solo estilo: formulario, textos y envío (`enviarLeadMagnet`, redirección a `/descargas/gracias-guiagratuita-kit-capcut`) intactos. Los emojis de los subtítulos (🧭 ⚓) ya estaban y no se tocaron. Probado a 390/1280 px sin desborde.
