@@ -793,3 +793,6 @@ Aplicado (clase `.aro-foto`, con zoom) en: home (instructora, ahora círculo), c
 - Backend: magnet `kit-capcut` en el core (etiqueta «Kit edición Claude+CapCut», `sinSecuencia`). La profesión/negocio llega al CRM del Hub dentro de `origen` (no en `empresa`).
 - Archivos en R2 (`training-product-files`): `leadmagnets/kit-edicion-claude-capcut.zip` y `leadmagnets/guia-edicion-claude-capcut.pdf` (verificados SHA-256). La guía PDF se rediseñó con portada y cierre de marca COSMART (fondo azul oscuro). Para reemplazarlos con una versión nueva: workflow `upload-r2-file.yml` con la misma key.
 - Pendiente: el core tiene que estar DESPLEGADO con el magnet para que el formulario funcione (el deploy del core se consulta con Vaneh antes).
+
+## 18/12 — Guía gratis «Kit CapCut» con la estética de la home
+- `descargas/guiagratuita-kit-capcut.html`: bloque CSS "TUNEO 18/12/2026" (Inter, fondo con luces, degradado animado en «Claude y CapCut», formulario y tarjetas de vidrio, botones píldora, foco rojo). Solo estilo: formulario, textos y envío (`enviarLeadMagnet`, redirección a `/descargas/gracias-guiagratuita-kit-capcut`) intactos. Los emojis de los subtítulos (🧭 ⚓) ya estaban y no se tocaron. Probado a 390/1280 px sin desborde.
