@@ -245,6 +245,14 @@ h1,h2,h3{letter-spacing:-.04em;line-height:1.05}
 .cierre-sec{background-image:radial-gradient(ellipse at 50% 0%,rgba(227,0,15,.18),transparent 60%),radial-gradient(ellipse at 20% 100%,rgba(47,107,255,.14),transparent 60%)}
 .sec+.sec,.hero+main .sec:first-child{border-top:1px solid var(--borde)}
 footer{background:transparent;border-top-color:var(--borde)}
+.lead2{margin-top:-8px}
+.tags{font-weight:800;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#fff;margin:-6px 0 22px}
+.hl-t{font-weight:800;font-size:15px;color:#ff2a36;margin:0 0 6px}
+.hero-list{list-style:none;max-width:52ch;margin:0 0 24px}
+.hero-list li{display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--borde);font-size:15.5px;line-height:1.45;color:rgba(255,255,255,.92)}
+.hero-list li:last-child{border-bottom:0}
+.hero-list svg{flex:none;width:22px;height:22px;padding:4px;margin-top:1px;border-radius:50%;border:1px solid rgba(255,255,255,.2);stroke:rgba(255,255,255,.88);stroke-width:2.4;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.hero{scroll-margin-top:0}#antes{scroll-margin-top:0}
 @media(prefers-reduced-motion:reduce){.blob,.hero h1 .t1 i,.precio .actual{animation:none!important}}
 </style>
 </head>
@@ -257,7 +265,12 @@ footer{background:transparent;border-top-color:var(--borde)}
       <span class="eyebrow">Cuaderno de trabajo · Método 4D</span>
       <h1><span class="t1">Crea apps con IA <i>sin saber programar</i></span></h1>
       <p class="lead">Convierte una tarea repetitiva en tu primera app. Pruébala en tu negocio o prepárala para ofrecerla.</p>
-      <a class="btn" href="#precio">Quiero el cuaderno</a>
+      <p class="lead lead2">Si detectaste un problema por el que las personas pagarían, conviértelo en una app pensada para generar ingresos recurrentes cada mes. Empieza de cero, sin saber programar.</p>
+      <p class="tags">Consultoría · Coaching · Clases de todo tipo</p>
+      <p class="hl-t">Quizás te pasa que…</p>
+      <ul class="hero-list"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>Repites las mismas tareas todos los días y te roban horas que no tienes.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>Tienes mucho conocimiento y quieres volcarlo en una app para tus clientes o tus alumnos.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>Das consultoría o coaching y quieres mejorar el servicio que ya brindas.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>Das clases, de lo que sea, y quieres darles ejercicios prácticos a tus alumnos, ver su progreso y corregirlos de forma automática e instantánea.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>Identificaste un problema y sabes cómo resolverlo, pero no sabes cómo convertirlo en una app.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>Eres una empresa y quieres tu propio software de gestión, o eres emprendedor y quieres tu propio sistema de control.</span></li></ul>
+      <p class="lead lead2">Las ideas son infinitas. Este cuaderno te lleva paso a paso, desde tu idea hasta tu primera app, lista para probar y ofrecer.</p>
+      <a class="btn" href="#antes">Ver más info</a>
     </div>
     <div class="h-art">
       <figure class="cover"><img src="/images/crea-apps-con-ia-sin-saber-programar/portada.webp" width="760" height="1352" alt="Portada del cuaderno Crea apps con IA sin saber programar, de COSMART" fetchpriority="high"></figure>
@@ -266,7 +279,7 @@ footer{background:transparent;border-top-color:var(--borde)}
 </header>
 
 <main>
-<section class="sec soft">
+<section class="sec soft" id="antes">
   <div class="wrap">
     <span class="kicker">Antes de empezar</span>
     <h2>Identifica qué te detiene</h2>
