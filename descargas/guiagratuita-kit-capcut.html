@@ -12,7 +12,7 @@
 <meta name="twitter:card" content="summary"><meta name="twitter:title" content="Editá tus videos con Claude y CapCut"><meta name="twitter:description" content="Kit gratuito para que Claude edite tus videos hablados a cámara dentro de CapCut de escritorio: cortes sin silencios, subtítulos, gancho y más. Incluye la guía paso a paso.">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"Editá tus videos con Claude y CapCut","url":"https://training.cosmart.com.ar/descargas/guiagratuita-kit-capcut","description":"Kit gratuito para que Claude edite tus videos hablados a cámara dentro de CapCut de escritorio: cortes sin silencios, subtítulos, gancho y más. Incluye la guía paso a paso.","inLanguage":"es-AR","isPartOf":{"@type":"WebSite","name":"COSMART Training","url":"https://training.cosmart.com.ar"}},{"@type":"HowTo","name":"Cómo usar el kit para que Claude edite tus videos en CapCut","step":[{"@type":"HowToStep","name":"Copiá la carpeta del skill a .claude\skills"},{"@type":"HowToStep","name":"Abrí Claude Code y pedile que use el skill edicion-capcut-ia"},{"@type":"HowToStep","name":"Contale tu estilo la primera vez y editá cuantos videos quieras"}]}]}</script>
 <link rel="icon" type="image/x-icon" href="/images/favicon.ico?v=3">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=DM+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
@@ -144,9 +144,39 @@ footer{background:var(--bg);padding:32px 28px;color:var(--txt2);font-size:12px;b
 .sobre p{color:#E8ECF7;font-size:15.5px;line-height:1.7;margin-bottom:14px;max-width:56ch}
 .sobre .ig{display:inline-block;color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:700px){.sobre-grid{grid-template-columns:1fr;justify-items:center;text-align:center;gap:24px}.sobre p{margin-left:auto;margin-right:auto}}
+/* ═══ TUNEO 18/12/2026: misma onda de la home de COSMART (Inter, fondo oscuro con luces, degradado animado, vidrio, botones píldora). Solo estilo: no cambia textos, links ni el formulario ═══ */
+:root{--serif:'Inter',system-ui,sans-serif;--sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;--orange:#ff8a3d;--skyl:#6fc3ff;--glass:rgba(255,255,255,.05);--borde:rgba(255,255,255,.1)}
+body{-webkit-font-smoothing:antialiased}
+.blob{position:fixed;width:340px;height:340px;border-radius:50%;filter:blur(100px);opacity:.28;z-index:-1;pointer-events:none;animation:tfloat 16s ease-in-out infinite alternate}
+.blob.b1{background:#E3000F;top:-140px;right:-160px}.blob.b2{background:#2f6bff;bottom:-160px;left:-180px;animation-delay:-8s}
+@keyframes tfloat{to{transform:translate(-50px,70px) scale(1.12)}}
+@keyframes tshine{to{background-position:300% 0}}
+h1,h2,h3{letter-spacing:-.04em}
+.hero h1{font-weight:800;letter-spacing:-.045em}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,#ff2a36,var(--orange),var(--skyl),var(--orange),#ff2a36);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:tshine 7s linear infinite}
+.detalle h2{font-weight:800}
+.top{background:rgba(6,15,34,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom-color:var(--borde)}
+.eyebrow{color:#ff2a36;font-size:11px;letter-spacing:.16em;display:inline-flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:28px;height:1px;background:linear-gradient(90deg,#ff2a36,var(--orange),var(--skyl));flex:none}
+.btn-primary,.btn-hero-cta{border-radius:999px;background:linear-gradient(180deg,#f01420,#c4000d);border:1px solid rgba(255,255,255,.18);box-shadow:0 10px 28px -8px rgba(227,0,15,.65)}
+.btn-primary:hover,.btn-hero-cta:hover{background:linear-gradient(180deg,#ff2a36,#d4000f)}
+.btn-secondary{border-radius:999px}
+.form-card,.dcard,.mock{background:var(--glass);border:1px solid var(--borde);border-radius:20px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.dcard{transition:border-color .3s,transform .3s}
+.dcard:hover{border-color:rgba(255,42,54,.6);transform:translateY(-3px)}
+.dcard span.n{background:transparent;border:1px solid rgba(255,255,255,.3)}
+#leadForm input{background:rgba(6,15,34,.7);border-radius:12px;border-color:rgba(255,255,255,.22)}
+#leadForm input:focus{border-color:#ff2a36}
+.sec-list li,.detalle,.sobre,footer{border-color:var(--borde)}
+.sec-list.check li::before{color:rgba(255,255,255,.88)}
+.sobre{background:transparent}
+.portada-pdf{border-radius:12px}
+footer{background:transparent}
+@media(prefers-reduced-motion:reduce){.blob,.hero h1 em{animation:none!important}}
 </style>
 </head>
 <body>
+<div class="blob b1" aria-hidden="true"></div><div class="blob b2" aria-hidden="true"></div>
 <div class="top">
   <div class="top-inner">
     <img src="https://cosmart.com.ar/Logo%20completo%20COSMART.png" alt="COSMART">
@@ -157,7 +187,7 @@ footer{background:var(--bg);padding:32px 28px;color:var(--txt2);font-size:12px;b
 <header class="hero">
   <div class="wrap hero-grid">
     <div class="h-label" style="grid-area:label"><span class="eyebrow">Kit gratis · Guía paso a paso</span></div>
-    <h1 class="h-title" style="grid-area:title">Editá tus videos con Claude y CapCut</h1>
+    <h1 class="h-title" style="grid-area:title">Editá tus videos con <em>Claude y CapCut</em></h1>
     <div class="h-cta"><a href="#formulario" class="btn-hero-cta" onclick="setTimeout(function(){document.getElementById('leadNombre').focus()},400)">Descargar el kit gratis</a></div>
     <div class="h-text">
       <p class="clave">Un kit gratuito para que Claude edite tus videos hablados a cámara directamente en tu proyecto de CapCut de escritorio, con tu estilo y tu marca.</p>
