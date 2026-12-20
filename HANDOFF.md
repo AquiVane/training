@@ -1,5 +1,10 @@
 # HANDOFF — training (frontend, training.cosmart.com.ar)
 
+## 20/12 — Landing nueva `/crea-tu-app-con-ia` (los 3 planes del método 4D, aprobada por Vaneh, EN PRODUCCIÓN)
+- `crea-tu-app-con-ia.html`: landing que reúne Básico (→ `/crea-apps-con-ia-sin-saber-programar`, USD 17), Plus (→ `/crea-y-vende-tu-app-clases-grabadas`, USD 197) y Pro (→ `/agenda-tu-llamada?m=app`, sin precio). Estética de la home de cosmart.com.ar (copiada de `home/home.css` del repo `cosmart`: Inter, luces `.blob`, degradé animado `.grad`, chips con rayita, botones píldora, paneles de vidrio, cinta con las 4D). Textos aprobados por Vaneh en artifact; no cambiarlos sin pedido.
+- Testimonios: reseñas REALES de Productos Ganadores (Luciana, Sofía, Romina) copiadas tal cual del endpoint `cosmart-training.conglomeradocosmart.workers.dev/testimonials/publicos`, con «alumna de Productos Ganadores» debajo del nombre. Regla de Vaneh (11/12): reusar los testimonios que ya están en sus otras páginas, nunca inventar.
+- Qué incluye cada plan sale de la página actual de cada plan. Imagen de portada en `images/crea-tu-app-con-ia/portada.webp`. Tracking `page_view` y `cta_click` (slug `crea-tu-app-con-ia`). Sitemap y llms.txt actualizados. No se linkeó desde la home ni la tienda (no fue pedido).
+
 ## 10/12 — «Crea y vende tu app» (clases grabadas) con la estética nueva de la home (pedido de Vaneh, EN PRODUCCIÓN)
 - `crea-y-vende-tu-app-clases-grabadas.html`: bloque de CSS «TUNEO 10/12/2026» al final del `<style>` (Inter, fondo oscuro con luces `.blob`, degradado animado en la palabra destacada y el precio, tarjetas de vidrio con borde rojo al hover, botones píldora). Solo estilo: textos, links y flujo de compra (`comprar()` → `/carrito`) intactos.
 - A Vaneh NO le gustó (y se revirtió): la etiqueta del hero en celu como caja oscura con borde rojo y los rótulos del recorrido (Bienvenida / Clases grabadas / Consultas en vivo) como píldoras oscuras. Quedan en rojo sólido como el original. Lección: nada de cajas oscuras con borde rojo ni «look IA».
