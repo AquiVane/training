@@ -121,8 +121,8 @@ footer nav{margin-top:10px;display:flex;gap:18px;justify-content:center;flex-wra
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
-.hero-grid{grid-template-areas:"label art" "title art" "sub art";grid-template-rows:auto auto 1fr}
-.h-label{grid-area:label}.h-title{grid-area:title}.h-sub{grid-area:sub}.h-art{grid-area:art;align-self:center}@media(max-width:860px){.hero-grid{grid-template-rows:none;grid-template-areas:"label" "title" "sub" "art"}}
+.hero-grid{grid-template-areas:"label art" "title art" "sub art" "cta art";grid-template-rows:auto auto auto 1fr}
+.h-label{grid-area:label}.h-title{grid-area:title}.h-sub{grid-area:sub}.h-cta{grid-area:cta;align-self:start;justify-self:start}.h-art{grid-area:art;align-self:center}@media(max-width:860px){.hero-grid{grid-template-rows:none;grid-template-areas:"label" "title" "sub" "cta" "art"}.h-cta{width:100%;justify-self:stretch}}
 
 /* aro de colores COSMART que gira alrededor de la foto (regla de Vaneh: siempre este, en toda foto de persona real) */
 .aro-foto{position:relative;display:block;width:182px;height:182px;margin:9px;flex:none}
@@ -140,6 +140,7 @@ footer nav{margin-top:10px;display:flex;gap:18px;justify-content:center;flex-wra
   <span class="h-label eyebrow">Clase gratuita</span>
   <h1 class="h-title">Dejá de hacer marketing sin saber por dónde empezar.</h1>
   <p class="h-sub">Aprendé a conectar tu cliente, tu oferta y tus primeras acciones para comunicar lo que vendés con más claridad.</p>
+  <a class="btn btn-inline h-cta" href="#clase">VER CLASE GRATUITA</a>
     <div class="h-art"><img class="art" src="/images/descargas/clase-notebook-brujula.webp" srcset="/images/descargas/clase-notebook-brujula-480.webp 480w, /images/descargas/clase-notebook-brujula.webp 800w" sizes="(max-width:860px) 220px, 480px" width="800" height="992" alt="Notebook con un gráfico ascendente, una brújula y un avión siguiendo una ruta"></div>
 </div></header>
 
