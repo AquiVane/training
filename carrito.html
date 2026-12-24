@@ -9,6 +9,7 @@
 <link rel="icon" type="image/x-icon" href="/images/favicon.ico?v=3">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <script src="js/checkout-robusto.js?v=20261012c"></script>
+<script src="/js/dolar-dia.js?v=20261224"></script>
 <script src="https://sdk.mercadopago.com/js/v2"></script>
 <script src="https://www.paypal.com/sdk/js?client-id=AYuQX3JJShvSkgNn0C195h3GEHGiKNtx44X3wd_5PEoBI1iinpysmDzNRqdZ7blNuZvFWIwcwhc9qiOP&currency=USD&intent=capture" data-sdk-integration-source="button-factory"></script>
 <style>
@@ -219,6 +220,20 @@ function destinoPostPago(pid, emailPagador) {
   return '/gracias-tienda';
 }
 let _avisoPreventa = '';
+// Productos Ganadores: pesos = USD x dólar oficial del día (solo si el ítem está a precio de lista; con promo no se pisa).
+async function refrescarDolarPG() {
+  try {
+    const d = await CTDolar.precioPG();
+    if (!d) return;
+    const cat = CATALOGO_UPSELL.find(x => x.slug === 'productos-ganadores');
+    if (cat) cat.precio = d.final;
+    const i = carrito.findIndex(x => x.slug === 'productos-ganadores');
+    if (i >= 0 && Number(carrito[i].precioUsd) === CTDolar.usdOferta) {
+      carrito[i] = { ...carrito[i], precio: d.final };
+      try { localStorage.setItem('ct_carrito', JSON.stringify(carrito)); } catch (e) {}
+    }
+  } catch (e) {}
+}
 async function refrescarPreventa() {
   const i = carrito.findIndex(x => x.slug === PREVENTA_SLUG);
   if (i < 0) return;
@@ -576,7 +591,7 @@ function agregarUpsell(slug) {
 // defecto: el hint "marcá la casilla" visible para siempre y el Brick
 // sin nadie que lo dispare. Se arregla llamando todo esto DESPUÉS de
 // que render() ya insertó el HTML, no en paralelo.
-Promise.all([cargarCatalogoUpsellDinamico(), resolverCodigoPendiente(), refrescarPreventa(), resolverCreditoGuia()]).then(() => {
+Promise.all([cargarCatalogoUpsellDinamico(), resolverCodigoPendiente(), refrescarPreventa(), resolverCreditoGuia(), refrescarDolarPG()]).then(() => {
   calcularTotales();
   render();
   if (carrito.length) {

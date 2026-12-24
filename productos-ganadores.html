@@ -350,6 +350,7 @@ section.pdp-section p.section-sub{color:var(--gris);font-size:13.5px;margin-bott
   </div>
 </footer>
 
+<script src="/js/dolar-dia.js?v=20261224"></script>
 <script>
 // ══════════════════════════════════════════════════════════════
 //  Cómo Identificar Productos Ganadores — Landing de venta individual
@@ -399,10 +400,10 @@ function pintarPrecios() {
   document.getElementById('priceTachadoArs').textContent = formatoARS(precioActualArs.tachado);
   document.getElementById('priceArs').textContent = formatoARS(precioActualArs.final);
   document.getElementById('priceTachadoUsd').textContent = 'USD ' + precioActualUsd.tachado;
-  document.getElementById('priceUsd').textContent = 'USD ' + precioActualUsd.final;
+  document.getElementById('priceUsd').textContent = 'USD ' + precioActualUsd.final.toFixed(2);
   document.getElementById('mcbPriceTachado').textContent = formatoARS(precioActualArs.tachado);
   document.getElementById('mcbPrice').textContent = formatoARS(precioActualArs.final);
-  document.getElementById('mcbUsd').textContent = 'USD ' + precioActualUsd.final + ' en dólares (PayPal)';
+  document.getElementById('mcbUsd').textContent = 'USD ' + precioActualUsd.final.toFixed(2) + ' en dólares (PayPal)';
 }
 
 // ── PROMOCIÓN GLOBAL (ej. Cyber Monday) -- mismo mecanismo que
@@ -420,7 +421,17 @@ async function aplicarPromoSiCorresponde() {
     pintarPrecios();
   } catch (e) {}
 }
-aplicarPromoSiCorresponde();
+// Dólar oficial del día: USD 47 (tachado) y USD 32,90 -> pesos. Primero el dólar y después la promo
+// (la promo se calcula sobre el precio de lista en pesos). Si no hay cotización, quedan los pesos de respaldo.
+async function aplicarDolarDelDia() {
+  try {
+    const p = await CTDolar.precioPG();
+    if (!p) return;
+    precioActualArs = { tachado: p.tachado, final: p.final };
+    pintarPrecios();
+  } catch (e) {}
+}
+aplicarDolarDelDia().then(aplicarPromoSiCorresponde);
 function agregarAlCarrito() {
   const carrito = getCarrito().filter(i => i.slug !== SLUG);
   const item = itemDelProducto();

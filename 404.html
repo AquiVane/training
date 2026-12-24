@@ -356,6 +356,7 @@ body.v2 .loading{color:#93a0c2}
   </div>
 </footer>
 
+<script src="/js/dolar-dia.js?v=20261224"></script>
 <script>
 // ══════════════════════════════════════════════════════════════
 //  /404.html -- también hace de página de producto para /tienda/{slug}
@@ -1351,6 +1352,11 @@ async function renderUpsell() {
     dinamicos = (d.productos || []).map(p => ({ slug: p.slug, nombre: p.nombre, desc: p.descripcion || '', precio: p.precio }));
   } catch (e) {}
 
+  try {
+    const d = await CTDolar.precioPG();
+    const pg = UPSELL_BASE.find(x => x.slug === 'productos-ganadores');
+    if (d && pg) pg.precio = d.final;
+  } catch (e) {}
   const vistos = new Set();
   const relacionados = [...UPSELL_BASE, ...dinamicos]
     .filter(p => p.slug !== slug && !vistos.has(p.slug) && vistos.add(p.slug))
@@ -1496,6 +1502,10 @@ async function init() {
     // mostrarPlaceholderImagen() lo reemplaza por el aviso de siempre.
     if (!producto.imagenUrl) producto.imagenUrl = `${CORE_API}/files/foto-curso-${slug}/foto`;
     if (slug === 'iaprincipiantes') aplicarPromoLanzamientoIA(producto);
+    if (slug === 'productos-ganadores') {
+      // Pesos = USD x dólar oficial del día (antes de la promo global, que se calcula sobre el precio de lista).
+      try { const d = await CTDolar.precioPG(); if (d) { producto.precio = d.final; producto.precioTachado = d.tachado; } } catch (e) {}
+    }
     await aplicarPromoSiCorresponde(producto);
     render();
     if (slug === 'iaprincipiantes') {

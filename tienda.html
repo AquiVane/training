@@ -321,6 +321,7 @@ a{color:inherit}
   </div>
 </aside>
 
+<script src="/js/dolar-dia.js?v=20261224"></script>
 <script>
 // ══════════════════════════════════════════════════════════════
 //  COSMART Training — Tienda con carrito
@@ -894,7 +895,18 @@ aplicarPromoLanzamientoIA();
 renderGrid();
 actualizarContador();
 cargarProductosDinamicos();
-cargarPromocionGlobal();
+// Productos Ganadores: pesos = USD x dólar oficial del día (primero el dólar, después la promo global).
+async function aplicarDolarPG() {
+  try {
+    const d = await CTDolar.precioPG();
+    if (!d) return;
+    const p = PRODUCTOS.find(x => x.slug === 'productos-ganadores');
+    if (!p) return;
+    p.precio = d.final; p.precioTachado = d.tachado;
+    renderGrid();
+  } catch (e) {}
+}
+aplicarDolarPG().then(cargarPromocionGlobal);
 setInterval(() => {
   aplicarPromoLanzamientoIA();
   if (promoSitewideActiva) PRODUCTO_VARIANTES.variantes.forEach(v => aplicarPromoAProducto(v, promoSitewideActiva));
