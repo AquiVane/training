@@ -685,7 +685,7 @@ const brickMP = CTPago.brick({
               const pr = await fetch(`${MP_WORKER}/pay`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ ...formData, items: carrito.map(i => ({ producto: i.slug, amount: precioItem(i) })), vid: ctVid(), lead_email: _ctEmail || undefined, newsletter: ctNewsletterOk() }),
+                body: JSON.stringify({ ...formData, items: carrito.map(i => ({ producto: i.slug, amount: precioItem(i) })), vid: ctVid(), session_id: ctSessionId(), lead_email: _ctEmail || undefined, newsletter: ctNewsletterOk() }),
               });
               const data = await pr.json();
               if (data.status === 'approved') {
@@ -758,7 +758,7 @@ function montarPayPal() {
               await fetch(`${CORE_API}/payment/paypal`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ email, orderID: data.orderID, courseId: item.slug, vid: ctVid(), leadEmail: _ctEmail || undefined, newsletter: ctNewsletterOk() }),
+                body: JSON.stringify({ email, orderID: data.orderID, courseId: item.slug, vid: ctVid(), session_id: ctSessionId(), leadEmail: _ctEmail || undefined, newsletter: ctNewsletterOk() }),
               });
             } catch(e) {}
           }
